@@ -206,7 +206,12 @@ export default function Home() {
     }
   }, [])
 
-  useEffect(() => { search('Chicago') }, [search])
+  useEffect(() => {
+    fetch('https://ipapi.co/json/')
+      .then(r => r.json())
+      .then(data => search(data.city || 'Chicago'))
+      .catch(() => search('Chicago'))
+  }, [search])
 
   const fetchSuggestions = useCallback(async (query: string) => {
     if (query.length < 2) { setSuggestions([]); setShowSuggestions(false); return }
