@@ -296,7 +296,7 @@ export default function Home() {
 
       {/* Map widget — bottom right */}
       {mapSrc && (
-        <div className="fixed bottom-6 right-6 w-40 h-40 rounded-2xl overflow-hidden border border-white/20 shadow-2xl z-20 bg-zinc-800">
+        <div className="hidden sm:block fixed bottom-6 right-6 w-40 h-40 rounded-2xl overflow-hidden border border-white/20 shadow-2xl z-20 bg-zinc-800">
           <iframe
             key={mapSrc}
             src={mapSrc}
